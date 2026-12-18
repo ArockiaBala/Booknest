@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookNest | Online Book Store</title>
+  <meta name="description" content="BookNest - Discover your next great read. Shop fiction, technology, business, science and self-development books." />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Font for professional typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===================== HEADER / NAVBAR ===================== -->
+  <header class="site-header">
+    <div class="container navbar">
+
+      <!-- Logo -->
+      <a href="#home" class="logo">
+        <span class="logo-icon">📖</span>
+        <span class="logo-text">BookNest</span>
+      </a>
+
+      <!-- Main Navigation -->
+      <nav class="main-nav" id="mainNav">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#books" class="nav-link">Books</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Right side icons -->
+      <div class="navbar-actions">
+
+        <!-- Search -->
+        <div class="search-box">
+          <input type="text" id="searchInput" class="search-input" placeholder="Search by title or author..." aria-label="Search books" />
+          <button class="search-btn" id="searchBtn" aria-label="Search">🔍</button>
+        </div>
+
+        <!-- Cart -->
+        <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+          🛒
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+        <!-- Hamburger for mobile -->
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile search (shown only on small screens under menu) -->
+    <div class="mobile-search-wrap" id="mobileSearchWrap">
+      <input type="text" id="searchInputMobile" class="search-input" placeholder="Search by title or author..." />
+    </div>
+  </header>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <span class="hero-badge">📚 Over 10,000 Titles Available</span>
+        <h1>Discover Your Next <span class="highlight">Great Read</span></h1>
+        <p>
+          From timeless classics to the latest bestsellers — explore a curated collection
+          of fiction, technology, business, science and self-development books,
+          hand-picked just for you.
+        </p>
+        <div class="hero-buttons">
+          <a href="#books" class="btn btn-primary">Shop Books</a>
+          <a href="#about" class="btn btn-outline">Learn More</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-book-stack">
+          <div class="floating-book book-1">📗</div>
+          <div class="floating-book book-2">📘</div>
+          <div class="floating-book book-3">📙</div>
+          <div class="floating-book book-4">📕</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CATEGORY FILTER ===================== -->
+  <section class="categories" id="books">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Browse by Category</h2>
+        <p>Find exactly what you're looking for</p>
+      </div>
+
+      <div class="category-list" id="categoryList">
+        <button class="category-btn active" data-category="All">All</button>
+        <button class="category-btn" data-category="Fiction">Fiction</button>
+        <button class="category-btn" data-category="Technology">Technology</button>
+        <button class="category-btn" data-category="Business">Business</button>
+        <button class="category-btn" data-category="Science">Science</button>
+        <button class="category-btn" data-category="Self Development">Self Development</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BOOKS GRID ===================== -->
+  <section class="books-section">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Featured Books</h2>
+        <p>Handpicked titles our readers love</p>
+      </div>
+
+      <!-- Books will be dynamically injected here by JavaScript -->
+      <div class="books-grid" id="booksGrid"></div>
+
+      <!-- Shown when search/filter returns nothing -->
+      <p class="no-results" id="noResults" style="display:none;">No books found. Try a different search.</p>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT SECTION ===================== -->
+  <section class="about" id="about">
+    <div class="container about-content">
+      <div class="about-text">
+        <h2>About BookNest</h2>
+        <p>
+          BookNest is a passion project built for book lovers everywhere. We believe that the right
+          book, at the right time, can change how you see the world. Our mission is to make
+          discovering great books simple, enjoyable, and accessible to everyone.
+        </p>
+        <div class="about-stats">
+          <div class="stat">
+            <h3>10K+</h3>
+            <p>Books Listed</p>
+          </div>
+          <div class="stat">
+            <h3>25K+</h3>
+            <p>Happy Readers</p>
+          </div>
+          <div class="stat">
+            <h3>4.8★</h3>
+            <p>Average Rating</p>
+          </div>
+        </div>
+      </div>
+      <div class="about-image">
+        <div class="about-icon">🏛️</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT / NEWSLETTER SECTION ===================== -->
+  <section class="contact" id="contact">
+    <div class="container contact-content">
+      <h2>Stay in the Loop</h2>
+      <p>Subscribe to get updates on new arrivals, deals, and reading recommendations.</p>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" placeholder="Enter your email address" required aria-label="Email address" />
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+      <div class="contact-info">
+        <p>📧 support@booknest.com &nbsp;|&nbsp; 📞 +1 (555) 123-4567 &nbsp;|&nbsp; 📍 123 Reading Lane, Booktown</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="#home" class="logo footer-logo">
+          <span class="logo-icon">📖</span>
+          <span class="logo-text">BookNest</span>
+        </a>
+        <p>Your trusted online destination for discovering and buying great books.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#books">Books</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#books">Fiction</a></li>
+          <li><a href="#books">Technology</a></li>
+          <li><a href="#books">Business</a></li>
+          <li><a href="#books">Science</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="#" aria-label="Facebook">📘</a>
+          <a href="#" aria-label="Twitter">🐦</a>
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="YouTube">▶️</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 BookNest. All rights reserved. Built as a frontend portfolio demo.</p>
+    </div>
+  </footer>
+
+  <!-- ===================== CART SIDEBAR ===================== -->
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="close-btn" id="closeCartBtn" aria-label="Close cart">✕</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <!-- Cart items injected dynamically -->
+    </div>
+
+    <p class="empty-cart-msg" id="emptyCartMsg">Your cart is empty. Start adding some books!</p>
+
+    <div class="cart-footer" id="cartFooter">
+      <div class="cart-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">$0.00</span>
+      </div>
+      <div class="cart-row">
+        <span>Shipping</span>
+        <span id="cartShipping">$0.00</span>
+      </div>
+      <div class="cart-row total-row">
+        <span>Total</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="btn btn-primary full-width" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ===================== CHECKOUT MODAL ===================== -->
+  <div class="modal-overlay" id="checkoutOverlay">
+    <div class="modal checkout-modal">
+      <button class="close-btn" id="closeCheckoutBtn" aria-label="Close checkout">✕</button>
+
+      <div id="checkoutFormView">
+        <h3>Checkout</h3>
+
+        <div class="checkout-summary" id="checkoutSummary">
+          <!-- Order summary injected dynamically -->
+        </div>
+
+        <div class="checkout-total-row">
+          <span>Total Amount</span>
+          <span id="checkoutTotalAmount">$0.00</span>
+        </div>
+
+        <form id="orderForm" class="order-form" novalidate>
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName" placeholder="John Doe" required />
+            <span class="error-msg" id="fullNameError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="john@example.com" required />
+            <span class="error-msg" id="emailError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+1 555 123 4567" required />
+            <span class="error-msg" id="phoneError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="address">Shipping Address</label>
+            <textarea id="address" name="address" rows="3" placeholder="123 Main Street, City, Country" required></textarea>
+            <span class="error-msg" id="addressError"></span>
+          </div>
+
+          <p class="demo-note">⚠️ This is a frontend demo only. No real payment is processed and no card details are collected.</p>
+
+          <button type="submit" class="btn btn-primary full-width">Place Order</button>
+        </form>
+      </div>
+
+      <!-- Success message view (hidden until order placed) -->
+      <div id="orderSuccessView" class="order-success-view" style="display:none;">
+        <div class="success-icon">✅</div>
+        <h3>Order Placed Successfully!</h3>
+        <p>Thank you for shopping with BookNest. A confirmation has been generated for your order.</p>
+        <div class="order-id-box">
+          Order ID: <strong id="generatedOrderId"></strong>
+        </div>
+        <button class="btn btn-primary" id="continueShoppingBtn">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

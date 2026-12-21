@@ -1042,7 +1042,7 @@ button {
   }
 
   .main-nav.open {
-    max-height: 300px;
+    max-height: 480px;
   }
 
   .nav-list {
@@ -1163,3 +1163,87 @@ button {
     padding: 22px;
   }
 }
+
+/* =====================================================
+   BOOK MATCH + FREE BOOKS
+===================================================== */
+.finder { padding: 60px 0 0; }
+#finder, #free, #books { scroll-margin-top: 72px; }
+
+.match-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.match-form .form-group { flex: 1 1 220px; margin: 0; }
+.match-form label { display: block; font-weight: 600; margin-bottom: 6px; }
+
+.match-form select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  font-family: var(--font-body);
+}
+
+.match-message { color: var(--color-error); text-align: center; }
+.match-reason, .match-plan { font-size: 0.85rem; color: var(--color-text-light); margin-bottom: 8px; }
+.free-badge { align-self: flex-start; color: var(--color-success); font-weight: 700; font-size: 0.8rem; }
+
+@media (min-width: 769px) and (max-width: 1150px) {
+  .nav-list { gap: 4px 14px; flex-wrap: wrap; font-size: 0.85rem; }
+  .search-input { width: 130px; }
+}
+
+/* ---------- Hero book that opens and closes ---------- */
+.book3d { position: absolute; top: 40px; left: 170px; width: 180px; height: 260px; perspective: 1200px; }
+.book3d-page, .book3d-front, .book3d-inside {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; padding: 18px;
+}
+.book3d-page {
+  background: #fffdf6; border-radius: 0 8px 8px 0;
+  box-shadow: 4px 4px 0 #e4dcc8, 8px 8px 0 var(--color-primary-dark), var(--shadow-lg);
+}
+.book3d .book3d-page p, .book3d .book3d-inside p { font: italic 0.95rem Georgia, serif; margin: 0; color: var(--color-text); }
+.book3d-cover {
+  position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d;
+  animation: openBook 6s ease-in-out infinite;
+}
+.book3d-front, .book3d-inside { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.book3d-front {
+  justify-content: space-between; color: #f3dfb0; font-family: Georgia, serif;
+  background: linear-gradient(90deg, #10223c 0 12px, var(--color-primary) 12px);
+  border: 1px solid var(--color-primary-dark); border-radius: 0 8px 8px 0;
+}
+.book3d-title { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+.book3d-mark { font-size: 3rem; }
+.book3d-inside { background: #f3ecd9; transform: rotateY(180deg); border-radius: 8px 0 0 8px; }
+
+@keyframes openBook {
+  0%, 20%, 100% { transform: rotateY(0deg); }
+  50%, 75% { transform: rotateY(-180deg); }
+}
+
+@media (max-width: 768px) {
+  .book3d { top: 20px; left: 130px; width: 130px; height: 190px; }
+  .book3d-title { font-size: 1.05rem; }
+  .book3d-mark { font-size: 2rem; }
+  .book3d-page, .book3d-front, .book3d-inside { padding: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book3d-cover { animation: none; }
+}
+
+.contact-info a { text-decoration: underline; overflow-wrap: anywhere; }
+
+.book3d-front { padding: 0; overflow: hidden; }
+.book3d-front img { width: 100%; height: 100%; object-fit: cover; }
+
+.shelf-select { width: 100%; padding: 9px; margin: 8px 0; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-white); font-family: var(--font-body); }
+#shelf { scroll-margin-top: 72px; }

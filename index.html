@@ -26,7 +26,10 @@
       <nav class="main-nav" id="mainNav">
         <ul class="nav-list">
           <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#finder" class="nav-link">Find My Book</a></li>
           <li><a href="#books" class="nav-link">Books</a></li>
+          <li><a href="#free" class="nav-link">Free Books</a></li>
+          <li><a href="#shelf" class="nav-link">My Shelf</a></li>
           <li><a href="#about" class="nav-link">About</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
@@ -74,18 +77,72 @@
           hand-picked just for you.
         </p>
         <div class="hero-buttons">
-          <a href="#books" class="btn btn-primary">Shop Books</a>
+          <a href="#finder" class="btn btn-primary">Find My Book</a>
+          <a href="#books" class="btn btn-outline">Shop Books</a>
           <a href="#about" class="btn btn-outline">Learn More</a>
         </div>
       </div>
-      <div class="hero-image">
-        <div class="hero-book-stack">
-          <div class="floating-book book-1">📗</div>
-          <div class="floating-book book-2">📘</div>
-          <div class="floating-book book-3">📙</div>
-          <div class="floating-book book-4">📕</div>
+      <div class="hero-image" aria-hidden="true">
+        <div class="book3d">
+          <div class="book3d-page">
+            <p>Every great story begins when you turn the first page.</p>
+          </div>
+          <div class="book3d-cover">
+            <div class="book3d-front">
+              <span class="book3d-title">The Next Great Read</span>
+              <span class="book3d-mark">📖</span>
+              <span>BookNest</span>
+            </div>
+            <div class="book3d-inside"><p>Find a book that fits your mood.</p></div>
+          </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ===================== BOOK MATCH ===================== -->
+  <section class="finder" id="finder">
+    <div class="container">
+      <div class="section-heading">
+        <h2>What should you read next?</h2>
+        <p>Answer three questions and get your picks</p>
+      </div>
+      <form class="match-form" id="matchForm">
+          <div class="form-group">
+            <label for="mood">How do you want to feel?</label>
+            <select id="mood" name="mood">
+              <option value="">Choose one</option>
+              <option value="calm">Calm</option>
+              <option value="exciting">Motivated or excited</option>
+              <option value="curious">Curious</option>
+              <option value="story">Lost in a story</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="category">What interests you?</label>
+            <select id="category" name="category">
+              <option value="">Choose one</option>
+              <option value="Any">Anything</option>
+              <option value="Fiction">Fiction</option>
+              <option value="Technology">Technology</option>
+              <option value="Business">Business</option>
+              <option value="Science">Science</option>
+              <option value="Self Development">Self Development</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="minutes">Reading time per day</label>
+            <select id="minutes" name="minutes">
+              <option value="">Choose one</option>
+              <option value="10">10 minutes</option>
+              <option value="20">20 minutes</option>
+              <option value="40">40 minutes</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Show My Books</button>
+      </form>
+      <p class="match-message" id="matchMessage" role="alert"></p>
+      <div class="books-grid" id="matchResults" aria-live="polite"></div>
     </div>
   </section>
 
@@ -113,7 +170,7 @@
     <div class="container">
       <div class="section-heading">
         <h2>Featured Books</h2>
-        <p>Handpicked titles our readers love</p>
+        <p>Popular real books. Prices are demo values</p>
       </div>
 
       <!-- Books will be dynamically injected here by JavaScript -->
@@ -121,6 +178,29 @@
 
       <!-- Shown when search/filter returns nothing -->
       <p class="no-results" id="noResults" style="display:none;">No books found. Try a different search.</p>
+    </div>
+  </section>
+
+  <!-- ===================== FREE BOOKS ===================== -->
+  <section class="books-section" id="free">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Free Books</h2>
+        <p>Public domain classics, read on Project Gutenberg</p>
+      </div>
+      <div class="books-grid" id="freeGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===================== MY SHELF ===================== -->
+  <section class="books-section" id="shelf">
+    <div class="container">
+      <div class="section-heading">
+        <h2>My Shelf</h2>
+        <p>Saved in this browser only</p>
+        <p id="shelfEmpty">No books yet. Pick a status on any book above.</p>
+      </div>
+      <div class="books-grid" id="shelfGrid"></div>
     </div>
   </section>
 
@@ -165,7 +245,7 @@
         <button type="submit" class="btn btn-primary">Subscribe</button>
       </form>
       <div class="contact-info">
-        <p>📧 support@booknest.com &nbsp;|&nbsp; 📞 +1 (555) 123-4567 &nbsp;|&nbsp; 📍 123 Reading Lane, Booktown</p>
+        <p>📧 <a href="mailto:arockiabala2330@gmail.com">arockiabala2330@gmail.com</a> &nbsp;|&nbsp; 📞 <a href="tel:+919342281575">+91 93422 81575</a> &nbsp;|&nbsp; 📍 4/88 Kovil Street, Murugan Kottai, Ariyalur - 621803</p>
       </div>
     </div>
   </section>

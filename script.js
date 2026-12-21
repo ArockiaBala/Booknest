@@ -1,145 +1,164 @@
 const books = [
   {
     id: 1,
-    title: "The Silent Horizon",
-    author: "Elena Marsh",
+    title: "The Alchemist",
+    author: "Paulo Coelho",
     category: "Fiction",
-    price: 14.99,
-    rating: 4.5,
-    image: "https://placehold.co/300x400/2b4c7e/ffffff?text=The+Silent+Horizon"
+    price: 12.99,
+    moods: ["story", "calm"],
+    pages: 208
   },
   {
     id: 2,
-    title: "Whispers of the Old Town",
-    author: "Daniel Cross",
+    title: "To Kill a Mockingbird",
+    author: "Harper Lee",
     category: "Fiction",
-    price: 12.5,
-    rating: 4.2,
-    image: "https://placehold.co/300x400/4a6fa5/ffffff?text=Whispers+of+Old+Town"
+    price: 13.99,
+    moods: ["story"],
+    pages: 336
   },
   {
     id: 3,
-    title: "Clean Code Habits",
-    author: "Robert Hail",
+    title: "Clean Code",
+    author: "Robert C. Martin",
     category: "Technology",
-    price: 29.99,
-    rating: 4.8,
-    image: "https://placehold.co/300x400/1c3557/ffffff?text=Clean+Code+Habits"
+    price: 34.99,
+    moods: ["curious"],
+    pages: 464
   },
   {
     id: 4,
-    title: "JavaScript Deep Dive",
-    author: "Priya Nathan",
+    title: "Eloquent JavaScript",
+    author: "Marijn Haverbeke",
     category: "Technology",
-    price: 27.0,
-    rating: 4.6,
-    image: "https://placehold.co/300x400/2b4c7e/ffffff?text=JavaScript+Deep+Dive"
+    price: 29.99,
+    moods: ["curious"],
+    pages: 472
   },
   {
     id: 5,
-    title: "The Startup Blueprint",
-    author: "Marcus Lee",
+    title: "The Lean Startup",
+    author: "Eric Ries",
     category: "Business",
-    price: 19.99,
-    rating: 4.3,
-    image: "https://placehold.co/300x400/e0793e/ffffff?text=Startup+Blueprint"
+    price: 18.99,
+    moods: ["exciting"],
+    pages: 336
   },
   {
     id: 6,
-    title: "Negotiate to Win",
-    author: "Sarah Thompson",
+    title: "Zero to One",
+    author: "Peter Thiel",
     category: "Business",
-    price: 16.75,
-    rating: 4.1,
-    image: "https://placehold.co/300x400/c9622a/ffffff?text=Negotiate+to+Win"
+    price: 17.99,
+    moods: ["exciting", "curious"],
+    pages: 224
   },
   {
     id: 7,
-    title: "The Universe Explained",
-    author: "Dr. Amir Farouk",
+    title: "A Brief History of Time",
+    author: "Stephen Hawking",
     category: "Science",
-    price: 22.5,
-    rating: 4.7,
-    image: "https://placehold.co/300x400/2f9e5c/ffffff?text=The+Universe+Explained"
+    price: 15.99,
+    moods: ["curious", "calm"],
+    pages: 212
   },
   {
     id: 8,
-    title: "Quantum Curiosities",
-    author: "Lena Kowalski",
+    title: "Cosmos",
+    author: "Carl Sagan",
     category: "Science",
-    price: 24.0,
-    rating: 4.4,
-    image: "https://placehold.co/300x400/1c3557/ffffff?text=Quantum+Curiosities"
+    price: 18.5,
+    moods: ["curious", "calm"],
+    pages: 384
   },
   {
     id: 9,
-    title: "Atomic Focus",
-    author: "James Wheeler",
+    title: "Atomic Habits",
+    author: "James Clear",
     category: "Self Development",
-    price: 15.99,
-    rating: 4.9,
-    image: "https://placehold.co/300x400/e0793e/ffffff?text=Atomic+Focus"
+    price: 16.99,
+    moods: ["exciting", "calm"],
+    pages: 320
   },
   {
     id: 10,
-    title: "The Mindful Path",
-    author: "Anita Roy",
+    title: "Ikigai",
+    author: "Héctor García",
     category: "Self Development",
-    price: 13.25,
-    rating: 4.5,
-    image: "https://placehold.co/300x400/4a6fa5/ffffff?text=The+Mindful+Path"
+    price: 14.99,
+    moods: ["calm"],
+    pages: 208
   },
   {
     id: 11,
-    title: "Shadows Over Rivendale",
-    author: "Elena Marsh",
+    title: "The Hobbit",
+    author: "J.R.R. Tolkien",
     category: "Fiction",
-    price: 17.5,
-    rating: 4.0,
-    image: "https://placehold.co/300x400/2b4c7e/ffffff?text=Shadows+Over+Rivendale"
+    price: 14.5,
+    moods: ["story", "exciting"],
+    pages: 310
   },
   {
     id: 12,
-    title: "Building Scalable Apps",
-    author: "Priya Nathan",
+    title: "Head First Java",
+    author: "Kathy Sierra",
     category: "Technology",
-    price: 31.99,
-    rating: 4.6,
-    image: "https://placehold.co/300x400/1c3557/ffffff?text=Building+Scalable+Apps"
+    price: 39.99,
+    moods: ["curious"],
+    pages: 720
   },
   {
     id: 13,
-    title: "The Wealth Mindset",
-    author: "Marcus Lee",
+    title: "Rich Dad Poor Dad",
+    author: "Robert Kiyosaki",
     category: "Business",
-    price: 18.0,
-    rating: 4.2,
-    image: "https://placehold.co/300x400/c9622a/ffffff?text=The+Wealth+Mindset"
+    price: 11.99,
+    moods: ["exciting"],
+    pages: 336
   },
   {
     id: 14,
-    title: "Stars, Space & Time",
-    author: "Dr. Amir Farouk",
+    title: "The Selfish Gene",
+    author: "Richard Dawkins",
     category: "Science",
-    price: 20.5,
-    rating: 4.3,
-    image: "https://placehold.co/300x400/2f9e5c/ffffff?text=Stars+Space+Time"
+    price: 16.5,
+    moods: ["curious"],
+    pages: 360
   },
   {
     id: 15,
-    title: "Habits That Stick",
-    author: "James Wheeler",
+    title: "Deep Work",
+    author: "Cal Newport",
     category: "Self Development",
-    price: 14.0,
-    rating: 4.7,
-    image: "https://placehold.co/300x400/e0793e/ffffff?text=Habits+That+Stick"
+    price: 15.5,
+    moods: ["calm", "exciting"],
+    pages: 304
   }
 ];
 
 /* -----------------------------------------------------
    2. STATE
 ----------------------------------------------------- */
-let cart = [];               // Array of { id, quantity }
+// Read saved data from the browser; use the fallback if nothing is saved
+function loadData(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || fallback;
+  } catch (error) {
+    return fallback;
+  }
+}
+
+function saveData(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (error) {
+    console.warn("Could not save data:", error);
+  }
+}
+
+let cart = loadData("booknestCart", []);     // Array of { id, quantity }
+let shelf = loadData("booknestShelf", {});   // { bookId: status }
+const SHELF_STATUSES = ["Want to Read", "Reading", "Finished"];
 let currentCategory = "All"; // Currently selected category filter
 let currentSearchTerm = "";  // Currently typed search term
 const SHIPPING_FEE = 4.99;   // Flat shipping fee for demo purposes
@@ -231,10 +250,10 @@ function renderBooks() {
       <div class="book-info">
         <h3 class="book-title">${book.title}</h3>
         <p class="book-author">by ${book.author}</p>
-        <p class="book-rating">${renderStars(book.rating)} (${book.rating})</p>
         <div class="book-price-row">
           <span class="book-price">$${book.price.toFixed(2)}</span>
         </div>
+        ${shelfSelect(book.id)}
         <div class="book-actions">
           <button class="btn btn-outline add-to-cart-btn" data-id="${book.id}">Add to Cart</button>
           <button class="btn btn-primary buy-now-btn" data-id="${book.id}">Buy Now</button>
@@ -350,6 +369,7 @@ function getCartItemCount() {
 
 /* Re-render the cart sidebar and totals whenever the cart changes */
 function updateCartUI() {
+  saveData("booknestCart", cart);
   cartCount.textContent = getCartItemCount();
 
   // Empty cart state
@@ -616,11 +636,219 @@ document.querySelectorAll(".nav-link").forEach(link => {
 });
 
 /* -----------------------------------------------------
-   15. INITIALIZE APP
+   15. BOOK MATCH
+   Scores every book against the reader's answers.
+----------------------------------------------------- */
+const MINUTES_PER_PAGE = 1.5; // Assumed average reading speed
+
+const freeBooks = [
+  { title: "Alice's Adventures in Wonderland", author: "Lewis Carroll", moods: ["curious", "calm"], link: "https://www.gutenberg.org/ebooks/11" },
+  { title: "Pride and Prejudice", author: "Jane Austen", moods: ["story"], link: "https://www.gutenberg.org/ebooks/1342" },
+  { title: "The Adventures of Sherlock Holmes", author: "Arthur Conan Doyle", moods: ["exciting"], link: "https://www.gutenberg.org/ebooks/1661" },
+  { title: "Frankenstein", author: "Mary Shelley", moods: ["curious", "story"], link: "https://www.gutenberg.org/ebooks/84" }
+];
+
+/* ---------- Illustrated book covers (SVG, our own artwork) ---------- */
+// title: [top color, bottom color, title color, main picture, small picture, scene]
+const coverDesigns = {
+  "The Alchemist": ["#f6b352", "#f9e0a2", "#6b2d0f", "🐪", "☀️", "dunes"],
+  "To Kill a Mockingbird": ["#7b2d26", "#d9735b", "#fff1d6", "🐦", "🍂", "rays"],
+  "Clean Code": ["#eef6f4", "#bfe3da", "#0f5c55", "🧹", "✨", "grid"],
+  "Eloquent JavaScript": ["#f7df1e", "#f2b705", "#1d1d1d", "🦜", "💬", "dots"],
+  "The Lean Startup": ["#ff7a59", "#ffc15e", "#3a1259", "🚀", "⭐", "rays"],
+  "Zero to One": ["#111b2e", "#26466d", "#ffffff", "💡", "✨", "rings"],
+  "A Brief History of Time": ["#130f2e", "#3d2a6d", "#ffd97d", "⏳", "🌟", "stars"],
+  "Cosmos": ["#02040f", "#152a5e", "#9fe8ff", "🪐", "☄️", "stars"],
+  "Atomic Habits": ["#fff7e6", "#ffd9a0", "#8a3b00", "🐜", "🧱", "dots"],
+  "Ikigai": ["#ffd6e0", "#fff3f0", "#9d2449", "🌸", "⛩️", "waves"],
+  "The Hobbit": ["#1d4d2b", "#8dbb5a", "#ffe9a8", "🐉", "💍", "mountains"],
+  "Head First Java": ["#d7ecff", "#7fb8f0", "#7a1f1f", "☕", "🧠", "waves"],
+  "Rich Dad Poor Dad": ["#14532d", "#4ea66b", "#fde68a", "💰", "🏠", "rings"],
+  "The Selfish Gene": ["#4a1558", "#b0489b", "#ffffff", "🧬", "🔬", "dots"],
+  "Deep Work": ["#063b4c", "#0f8a8d", "#f4f1d0", "🤿", "🐠", "waves"],
+  "Alice's Adventures in Wonderland": ["#8fd3f4", "#d4b5f5", "#3b1f6b", "🐇", "🎩", "mountains"],
+  "Pride and Prejudice": ["#f3e5d0", "#d9b99b", "#5b2333", "💌", "🌹", "rings"],
+  "The Adventures of Sherlock Holmes": ["#2b2b2b", "#6e5a43", "#f5deb3", "🔍", "🕵️", "rays"],
+  "Frankenstein": ["#0d1f1a", "#33594a", "#c6ff8a", "⚡", "🏚️", "mountains"],
+  "The Next Great Read": ["#2b4c7e", "#5d86c2", "#ffe39a", "📖", "✨", "stars"]
+};
+
+// Background shapes, so that the layouts differ too
+const coverScenes = {
+  dunes: '<path d="M0 300Q90 230 190 300T300 285V400H0Z" fill="#c9772f"/><path d="M0 355Q120 300 300 360V400H0Z" fill="#8f4a1c"/>',
+  mountains: '<path d="M0 340L80 220l60 90 60-110 100 150v50H0Z" fill="#000" opacity=".3"/>',
+  waves: '<path d="M0 300q37-25 75 0t75 0 75 0 75 0v100H0Z" fill="#fff" opacity=".3"/><path d="M0 340q37-25 75 0t75 0 75 0 75 0v60H0Z" fill="#000" opacity=".2"/>',
+  stars: '<path d="M30 190h4v4h-4zM255 170h5v5h-5zM70 320h3v3h-3zM230 310h4v4h-4zM45 250h2v2h-2zM270 250h3v3h-3zM190 185h2v2h-2z" stroke="#fff" stroke-width="2"/>',
+  rays: '<path d="M150 255L0 180v50zM150 255L300 180v50zM150 255L0 330v50zM150 255l150 75v50zM150 255L90 400h40zM150 255l60 145h-40z" fill="#fff" opacity=".15"/>',
+  rings: '<g fill="none" stroke="#fff" opacity=".25" stroke-width="8"><circle cx="150" cy="255" r="65"/><circle cx="150" cy="255" r="95"/></g>',
+  dots: '<g fill="#fff" opacity=".35"><circle cx="45" cy="200" r="18"/><circle cx="250" cy="180" r="10"/><circle cx="265" cy="315" r="26"/><circle cx="55" cy="325" r="12"/></g>',
+  grid: '<path d="M0 190h300M0 230h300M0 270h300M0 310h300M60 165v180M120 165v180M180 165v180M240 165v180" stroke="#0f5c55" opacity=".2"/>'
+};
+
+function makeCover(book) {
+  const [top, bottom, ink, main, small, scene] = coverDesigns[book.title] || coverDesigns["The Next Great Read"];
+
+  // Break the title into short lines so it fits on the cover
+  const lines = [""];
+  book.title.replace(/&/g, "and").split(" ").forEach(word => {
+    const last = lines[lines.length - 1];
+    if (last && (last + " " + word).length > 13) lines.push(word);
+    else lines[lines.length - 1] = last ? last + " " + word : word;
+  });
+  const title = lines
+    .map((line, i) => `<text x="150" y="${78 + i * 30}" font-size="27">${line}</text>`)
+    .join("");
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400" viewBox="0 0 300 400">
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient>
+    <rect width="300" height="400" fill="url(#s)"/>
+    ${coverScenes[scene]}
+    <g text-anchor="middle"><text x="150" y="295" font-size="105">${main}</text><text x="235" y="215" font-size="38">${small}</text></g>
+    <g font-family="Georgia, serif" font-weight="bold" text-anchor="middle" fill="${ink}">${title}</g>
+    <rect x="30" y="362" width="240" height="26" rx="13" fill="#fffdf4"/>
+    <text x="150" y="380" font-family="Georgia, serif" font-size="14" text-anchor="middle" fill="#1c3557">${book.author}</text>
+  </svg>`;
+
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+[...books, ...freeBooks].forEach(book => (book.image = makeCover(book)));
+
+// The animated book on the front page uses the same art style
+const heroCover = makeCover({ title: "The Next Great Read", author: "BookNest", category: "Fiction" });
+document.querySelector(".book3d-front").innerHTML = `<img src="${heroCover}" alt="" />`;
+
+const matchForm = document.getElementById("matchForm");
+const matchMessage = document.getElementById("matchMessage");
+const matchResults = document.getElementById("matchResults");
+const freeGrid = document.getElementById("freeGrid");
+
+function getRecommendations(mood, category, minutes) {
+  const pagesPerDay = Math.floor(minutes / MINUTES_PER_PAGE);
+
+  return books
+    .map(book => {
+      const days = Math.ceil(book.pages / pagesPerDay);
+      const reasons = [];
+      let score = 0;
+
+      if (book.moods.includes(mood)) { score += 3; reasons.push("fits your mood"); }
+      if (book.category === category) { score += 2; reasons.push(`is in ${category}`); }
+      if (days <= 30) { score += 1; reasons.push("can be finished within a month"); }
+      if (reasons.length === 0) reasons.push("is another option to explore");
+
+      return { book, days, pagesPerDay, score, reasons };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3);
+}
+
+function createFreeCard(book) {
+  return `
+    <div class="book-card">
+      <div class="book-cover-wrap">
+        <img src="${book.image}" alt="${book.title} cover" />
+      </div>
+      <div class="book-info">
+        <span class="free-badge">FREE</span>
+        <h3 class="book-title">${book.title}</h3>
+        <p class="book-author">by ${book.author}</p>
+        <div class="book-actions">
+          <a class="btn btn-primary" href="${book.link}" target="_blank" rel="noopener">Read Free</a>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+matchForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const mood = matchForm.mood.value;
+  const category = matchForm.category.value;
+  const minutes = Number(matchForm.minutes.value);
+
+  if (!mood || !category || !minutes) {
+    matchMessage.textContent = "Please answer all three questions.";
+    matchResults.innerHTML = "";
+    return;
+  }
+  matchMessage.textContent = "";
+
+  const cards = getRecommendations(mood, category, minutes).map(({ book, days, pagesPerDay, reasons }) => `
+    <div class="book-card">
+      <div class="book-cover-wrap">
+        <img src="${book.image}" alt="${book.title} cover" />
+      </div>
+      <div class="book-info">
+        <h3 class="book-title">${book.title}</h3>
+        <p class="book-author">by ${book.author}</p>
+        <p class="match-reason">This book ${reasons.join(", ")}.</p>
+        <p class="match-plan">About ${pagesPerDay} pages a day: ${days} days</p>
+        <span class="book-price">$${book.price.toFixed(2)}</span>
+        <div class="book-actions">
+          <button class="btn btn-outline match-cart-btn" data-id="${book.id}">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  `);
+
+  const freePick = freeBooks.find(book => book.moods.includes(mood));
+  if (freePick) cards.push(createFreeCard(freePick));
+
+  matchResults.innerHTML = cards.join("");
+});
+
+// One listener on the container, so clicks are never counted twice
+matchResults.addEventListener("click", (e) => {
+  const btn = e.target.closest(".match-cart-btn");
+  if (btn) addToCart(Number(btn.dataset.id));
+});
+
+/* -----------------------------------------------------
+   MY SHELF (saved in localStorage)
+----------------------------------------------------- */
+function shelfSelect(bookId) {
+  const options = SHELF_STATUSES
+    .map(status => `<option ${shelf[bookId] === status ? "selected" : ""}>${status}</option>`)
+    .join("");
+  return `
+    <select class="shelf-select" data-id="${bookId}" aria-label="Shelf status">
+      <option value="">Not on my shelf</option>${options}
+    </select>`;
+}
+
+function renderShelf() {
+  const saved = books.filter(book => shelf[book.id]);
+  document.getElementById("shelfEmpty").hidden = saved.length > 0;
+  document.getElementById("shelfGrid").innerHTML = saved.map(book => `
+    <div class="book-card">
+      <div class="book-info">
+        <h3 class="book-title">${book.title}</h3>
+        <p class="book-author">by ${book.author}</p>
+        ${shelfSelect(book.id)}
+      </div>
+    </div>
+  `).join("");
+}
+
+document.addEventListener("change", (e) => {
+  if (!e.target.matches(".shelf-select")) return;
+  const id = e.target.dataset.id;
+  if (e.target.value) shelf[id] = e.target.value;
+  else delete shelf[id];
+  saveData("booknestShelf", shelf);
+  renderBooks();
+  renderShelf();
+});
+
+/* -----------------------------------------------------
+   16. INITIALIZE APP
 ----------------------------------------------------- */
 function init() {
   renderBooks();
+  renderShelf();
   updateCartUI();
+  freeGrid.innerHTML = freeBooks.map(createFreeCard).join("");
 }
 
 document.addEventListener("DOMContentLoaded", init);

@@ -44,6 +44,8 @@
           <button class="search-btn" id="searchBtn" aria-label="Search">🔍</button>
         </div>
 
+        <button class="theme-btn" id="themeBtn" aria-label="Switch dark mode">🌙</button>
+
         <!-- Cart -->
         <button class="cart-btn" id="cartBtn" aria-label="Open cart">
           🛒
@@ -97,6 +99,13 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ===================== KURAL OF THE DAY ===================== -->
+  <section class="kural">
+    <div class="container">
+      <div class="kural-box" id="kuralBox"></div>
     </div>
   </section>
 
@@ -154,6 +163,16 @@
         <p>Find exactly what you're looking for</p>
       </div>
 
+      <div class="sort-row">
+        <label for="sortSelect">Sort by</label>
+        <select id="sortSelect">
+          <option value="default">Default</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+          <option value="az">Title: A to Z</option>
+        </select>
+      </div>
+
       <div class="category-list" id="categoryList">
         <button class="category-btn active" data-category="All">All</button>
         <button class="category-btn" data-category="Fiction">Fiction</button>
@@ -186,7 +205,22 @@
     <div class="container">
       <div class="section-heading">
         <h2>Free Books</h2>
-        <p>Public domain classics, read on Project Gutenberg</p>
+        <p>Public domain classics in English and Tamil, read on Project Gutenberg and Project Madurai</p>
+      </div>
+      <div id="freeFilters">
+        <div class="filter-row">
+          <button class="chip active" data-lang="All">All</button>
+          <button class="chip" data-lang="Tamil">தமிழ்</button>
+          <button class="chip" data-lang="English">English</button>
+        </div>
+        <div class="filter-row">
+          <button class="chip active" data-topic="All">All topics</button>
+          <button class="chip" data-topic="Motivation">Motivation</button>
+          <button class="chip" data-topic="Love">Love</button>
+          <button class="chip" data-topic="Feel Good">Feel Good</button>
+          <button class="chip" data-topic="Education">Education</button>
+          <button class="chip" data-topic="Politics">Politics</button>
+        </div>
       </div>
       <div class="books-grid" id="freeGrid"></div>
     </div>
@@ -201,6 +235,12 @@
         <p id="shelfEmpty">No books yet. Pick a status on any book above.</p>
       </div>
       <div class="books-grid" id="shelfGrid"></div>
+
+      <div class="section-heading wishlist-heading">
+        <h2>❤️ Wishlist</h2>
+        <p id="wishlistEmpty">Tap the heart on any book cover to save it here.</p>
+      </div>
+      <div class="books-grid" id="wishlistGrid"></div>
     </div>
   </section>
 

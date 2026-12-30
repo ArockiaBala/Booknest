@@ -1247,3 +1247,42 @@ button {
 
 .shelf-select { width: 100%; padding: 9px; margin: 8px 0; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-white); font-family: var(--font-body); }
 #shelf { scroll-margin-top: 72px; }
+
+/* ---------- Free filters, wishlist, kural, sort, dark mode ---------- */
+.filter-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 14px; }
+#freeFilters { margin-bottom: 24px; }
+.chip { padding: 8px 18px; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-white); color: var(--color-text); font-family: var(--font-body); font-weight: 600; cursor: pointer; }
+.chip.active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+
+.heart-btn { position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; border: none; border-radius: 50%; background: rgba(255, 255, 255, 0.92); font-size: 1.15rem; cursor: pointer; box-shadow: var(--shadow-sm); }
+.wishlist-heading { margin-top: 48px; }
+
+.kural { padding: 36px 0 0; }
+.kural-box { max-width: 720px; margin: 0 auto; padding: 24px; text-align: center; background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.kural-label { color: var(--color-accent-dark); font-weight: 700; font-size: 0.85rem; margin-bottom: 10px; }
+.kural-text { font-size: 1.35rem; line-height: 1.7; color: var(--color-primary-dark); font-weight: 600; }
+.kural-meaning { margin: 12px 0 6px; color: var(--color-text); }
+.kural-no { font-size: 0.85rem; color: var(--color-text-light); }
+
+.sort-row { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 18px; }
+.sort-row select { padding: 8px 12px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-white); color: var(--color-text); font-family: var(--font-body); }
+
+.theme-btn { border: none; background: transparent; font-size: 1.3rem; cursor: pointer; padding: 6px; }
+
+:root[data-theme="dark"] {
+  --color-primary: #6f97d6;
+  --color-primary-dark: #b9cff2;
+  --color-bg: #12161d;
+  --color-white: #1c222d;
+  --color-text: #e9e7e2;
+  --color-text-light: #aab0bb;
+  --color-border: #2f3745;
+}
+:root[data-theme="dark"] .book3d-page p { color: #2a2a2a; }
+:root[data-theme="dark"] .heart-btn { background: rgba(28, 34, 45, 0.92); }
+
+@media (min-width: 1151px) and (max-width: 1400px) {
+  .nav-list { gap: 16px; font-size: 0.9rem; }
+  .nav-link { white-space: nowrap; }
+  .search-input { width: 150px; }
+}

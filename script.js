@@ -157,6 +157,7 @@ function saveData(key, value) {
 }
 
 let cart = loadData("booknestCart", []);     // Array of { id, quantity }
+let wishlist = loadData("booknestWishlist", []); // Keys like "b3" (store book) or "f4" (free book)
 let shelf = loadData("booknestShelf", {});   // { bookId: status }
 const SHELF_STATUSES = ["Want to Read", "Reading", "Finished"];
 let currentCategory = "All"; // Currently selected category filter
@@ -227,6 +228,12 @@ function renderBooks() {
     );
   }
 
+  // Sort the list (copy it first, so the original order is kept)
+  filtered = [...filtered];
+  if (currentSort === "low") filtered.sort((a, b) => a.price - b.price);
+  if (currentSort === "high") filtered.sort((a, b) => b.price - a.price);
+  if (currentSort === "az") filtered.sort((a, b) => a.title.localeCompare(b.title));
+
   // Clear existing grid
   booksGrid.innerHTML = "";
 
@@ -246,6 +253,7 @@ function renderBooks() {
       <div class="book-cover-wrap">
         <img src="${book.image}" alt="${book.title} cover" loading="lazy" />
         <span class="book-category-tag">${book.category}</span>
+        ${heartButton("b" + book.id)}
       </div>
       <div class="book-info">
         <h3 class="book-title">${book.title}</h3>
@@ -642,15 +650,43 @@ document.querySelectorAll(".nav-link").forEach(link => {
 const MINUTES_PER_PAGE = 1.5; // Assumed average reading speed
 
 const freeBooks = [
-  { title: "Alice's Adventures in Wonderland", author: "Lewis Carroll", moods: ["curious", "calm"], link: "https://www.gutenberg.org/ebooks/11" },
-  { title: "Pride and Prejudice", author: "Jane Austen", moods: ["story"], link: "https://www.gutenberg.org/ebooks/1342" },
-  { title: "The Adventures of Sherlock Holmes", author: "Arthur Conan Doyle", moods: ["exciting"], link: "https://www.gutenberg.org/ebooks/1661" },
-  { title: "Frankenstein", author: "Mary Shelley", moods: ["curious", "story"], link: "https://www.gutenberg.org/ebooks/84" }
+  { title: "Alice's Adventures in Wonderland", author: "Lewis Carroll", language: "English", topics: ["Feel Good"], moods: ["curious", "calm"], link: "https://www.gutenberg.org/ebooks/11" },
+  { title: "Pride and Prejudice", author: "Jane Austen", language: "English", topics: ["Love"], moods: ["story"], link: "https://www.gutenberg.org/ebooks/1342" },
+  { title: "The Adventures of Sherlock Holmes", author: "Arthur Conan Doyle", language: "English", topics: ["Feel Good"], moods: ["exciting"], link: "https://www.gutenberg.org/ebooks/1661" },
+  { title: "Frankenstein", author: "Mary Shelley", language: "English", topics: [], moods: ["curious", "story"], link: "https://www.gutenberg.org/ebooks/84" },
+  { title: "திருக்குறள்", author: "திருவள்ளுவர்", language: "Tamil", topics: ["Motivation", "Education", "Politics", "Love"], moods: ["calm", "curious"], link: "https://projectmadurai.org/pm_etexts/utf8/pmuni0001.html" },
+  { title: "ஆத்திசூடி", author: "ஔவையார்", language: "Tamil", topics: ["Motivation", "Education"], moods: ["calm", "exciting"], link: "https://projectmadurai.org/pm_etexts/utf8/pmuni0002.html" },
+  { title: "நாலடியார்", author: "பல ஆசிரியர்கள்", language: "Tamil", topics: ["Education"], moods: ["calm"], link: "https://projectmadurai.org/pm_etexts/utf8/pmuni0016.html" },
+  { title: "வெற்றிவேற்கை", author: "அதிவீரராம பாண்டியன்", language: "Tamil", topics: ["Motivation", "Education"], moods: ["exciting"], link: "https://projectmadurai.org/pm_etexts/utf8/pmuni0139.html" },
+  { title: "குறுந்தொகை", author: "பல ஆசிரியர்கள்", language: "Tamil", topics: ["Love"], moods: ["story", "calm"], link: "https://projectmadurai.org/pm_etexts/utf8/pmuni0110.html" },
+  { title: "கலித்தொகை", author: "சங்க காலப் புலவர்கள்", language: "Tamil", topics: ["Love"], moods: ["story"], link: "https://projectmadurai.org/pm_etexts/utf8/pmuni0221.html" },
+  { title: "கண்ணன் பாட்டு", author: "சி. சுப்ரமணிய பாரதியார்", language: "Tamil", topics: ["Feel Good", "Love"], moods: ["calm"], link: "https://projectmadurai.org/pm_etexts/utf8/pmuni0049.html" },
+  { title: "தேசிய கீதங்கள்", author: "சி. சுப்ரமணிய பாரதியார்", language: "Tamil", topics: ["Motivation", "Politics"], moods: ["exciting"], link: "https://projectmadurai.org/pm_etexts/utf8/pmuni0012_01.html" },
+  { title: "பொன்னியின் செல்வன்", author: "கல்கி கிருஷ்ணமூர்த்தி", language: "Tamil", topics: ["Feel Good"], moods: ["story", "exciting"], link: "https://projectmadurai.org/pm_etexts/utf8/pmuni0169_00.html" },
+  { title: "பார்த்திபன் கனவு", author: "கல்கி கிருஷ்ணமூர்த்தி", language: "Tamil", topics: ["Love", "Feel Good"], moods: ["story"], link: "https://projectmadurai.org/pm_etexts/utf8/pmuni0214.html" },
+  { title: "புறநானூறு", author: "சங்க காலப் புலவர்கள்", language: "Tamil", topics: ["Politics"], moods: ["exciting", "curious"], link: "https://projectmadurai.org/pm_etexts/utf8/pmuni0057.html" },
+  { title: "பதிற்றுப்பத்து", author: "சங்க காலப் புலவர்கள்", language: "Tamil", topics: ["Politics"], moods: ["curious"], link: "https://projectmadurai.org/pm_etexts/utf8/pmuni0038.html" },
+  { title: "காதல் நினைவுகள்", author: "பாரதிதாசன்", language: "Tamil", topics: ["Love"], moods: ["story"], link: "https://projectmadurai.org/pm_etexts/utf8/pmuni0090.html" },
+  { title: "அழகின் சிரிப்பு", author: "பாரதிதாசன்", language: "Tamil", topics: ["Feel Good"], moods: ["calm"], link: "https://projectmadurai.org/pm_etexts/utf8/pmuni0037.html" }
 ];
 
 /* ---------- Illustrated book covers (SVG, our own artwork) ---------- */
 // title: [top color, bottom color, title color, main picture, small picture, scene]
 const coverDesigns = {
+  "திருக்குறள்": ["#7a1f2b", "#d9772e", "#fff3d6", "📜", "🪔", "rays"],
+  "ஆத்திசூடி": ["#2e5e4e", "#9bd3a8", "#10301f", "🕯️", "📖", "dots"],
+  "நாலடியார்": ["#244a73", "#8fb7e0", "#0e2440", "🎓", "📚", "rings"],
+  "வெற்றிவேற்கை": ["#5b1d73", "#c06ee0", "#fff0b3", "🏹", "🏆", "stars"],
+  "குறுந்தொகை": ["#a31d4f", "#ffb3c9", "#ffffff", "💞", "🦚", "waves"],
+  "கலித்தொகை": ["#0d5c63", "#7fd1c7", "#fff3c4", "🌺", "🌊", "waves"],
+  "கண்ணன் பாட்டு": ["#1b3a8a", "#79a9ee", "#ffe58a", "🪈", "🌼", "mountains"],
+  "தேசிய கீதங்கள்": ["#ff9933", "#fff4e0", "#0b3d91", "🚩", "🕊️", "rays"],
+  "பொன்னியின் செல்வன்": ["#143d59", "#2f8f9d", "#ffd166", "⛵", "🐘", "waves"],
+  "பார்த்திபன் கனவு": ["#3d2c8d", "#a58cf0", "#fff0c7", "🏰", "🌙", "stars"],
+  "புறநானூறு": ["#4a1f10", "#c1632f", "#ffe7b0", "⚔️", "👑", "mountains"],
+  "பதிற்றுப்பத்து": ["#26324a", "#6b7fa8", "#ffe08a", "🛡️", "👑", "rings"],
+  "காதல் நினைவுகள்": ["#c2185b", "#ffcdd2", "#4a0d2a", "🌹", "💌", "dots"],
+  "அழகின் சிரிப்பு": ["#2e7d32", "#d7f2b0", "#0f3d14", "🦋", "🌻", "waves"],
   "The Alchemist": ["#f6b352", "#f9e0a2", "#6b2d0f", "🐪", "☀️", "dunes"],
   "To Kill a Mockingbird": ["#7b2d26", "#d9735b", "#fff1d6", "🐦", "🍂", "rays"],
   "Clean Code": ["#eef6f4", "#bfe3da", "#0f5c55", "🧹", "✨", "grid"],
@@ -704,9 +740,9 @@ function makeCover(book) {
     <rect width="300" height="400" fill="url(#s)"/>
     ${coverScenes[scene]}
     <g text-anchor="middle"><text x="150" y="295" font-size="105">${main}</text><text x="235" y="215" font-size="38">${small}</text></g>
-    <g font-family="Georgia, serif" font-weight="bold" text-anchor="middle" fill="${ink}">${title}</g>
+    <g font-family="Georgia, 'Noto Serif Tamil', Latha, 'Nirmala UI', serif" font-weight="bold" text-anchor="middle" fill="${ink}">${title}</g>
     <rect x="30" y="362" width="240" height="26" rx="13" fill="#fffdf4"/>
-    <text x="150" y="380" font-family="Georgia, serif" font-size="14" text-anchor="middle" fill="#1c3557">${book.author}</text>
+    <text x="150" y="380" font-family="Georgia, 'Noto Serif Tamil', Latha, 'Nirmala UI', serif" font-size="14" text-anchor="middle" fill="#1c3557">${book.author}</text>
   </svg>`;
 
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
@@ -743,11 +779,18 @@ function getRecommendations(mood, category, minutes) {
     .slice(0, 3);
 }
 
+function heartButton(key) {
+  const on = wishlist.includes(key);
+  return `<button class="heart-btn ${on ? "active" : ""}" data-key="${key}" aria-pressed="${on}" aria-label="Wishlist">${on ? "❤️" : "🤍"}</button>`;
+}
+
 function createFreeCard(book) {
   return `
     <div class="book-card">
       <div class="book-cover-wrap">
-        <img src="${book.image}" alt="${book.title} cover" />
+        <img src="${book.image}" alt="${book.title} cover" loading="lazy" />
+        <span class="book-category-tag">${book.language}</span>
+        ${heartButton("f" + freeBooks.indexOf(book))}
       </div>
       <div class="book-info">
         <span class="free-badge">FREE</span>
@@ -792,8 +835,9 @@ matchForm.addEventListener("submit", (e) => {
     </div>
   `);
 
-  const freePick = freeBooks.find(book => book.moods.includes(mood));
-  if (freePick) cards.push(createFreeCard(freePick));
+  // Pick one free book for this mood (it changes day by day)
+  const freeMatches = freeBooks.filter(book => book.moods.includes(mood));
+  if (freeMatches.length) cards.push(createFreeCard(freeMatches[todayNumber() % freeMatches.length]));
 
   matchResults.innerHTML = cards.join("");
 });
@@ -842,13 +886,121 @@ document.addEventListener("change", (e) => {
 });
 
 /* -----------------------------------------------------
+   FREE BOOKS FILTER, WISHLIST, KURAL OF THE DAY, DARK MODE
+----------------------------------------------------- */
+function todayNumber() {
+  return Math.floor(new Date().setHours(0, 0, 0, 0) / 86400000);
+}
+
+let freeLanguage = "All";
+let freeTopic = "All";
+
+function renderFree() {
+  const list = freeBooks.filter(book =>
+    (freeLanguage === "All" || book.language === freeLanguage) &&
+    (freeTopic === "All" || book.topics.includes(freeTopic))
+  );
+  freeGrid.innerHTML = list.length
+    ? list.map(createFreeCard).join("")
+    : '<p class="match-message">No free books for this filter yet.</p>';
+}
+
+document.getElementById("freeFilters").addEventListener("click", (e) => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  chip.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  chip.classList.add("active");
+  if (chip.dataset.lang) freeLanguage = chip.dataset.lang;
+  if (chip.dataset.topic) freeTopic = chip.dataset.topic;
+  renderFree();
+});
+
+function renderWishlist() {
+  const items = wishlist
+    .map(key => ({ key, book: key[0] === "b" ? books.find(b => b.id === Number(key.slice(1))) : freeBooks[Number(key.slice(1))] }))
+    .filter(item => item.book);
+
+  document.getElementById("wishlistEmpty").hidden = items.length > 0;
+  document.getElementById("wishlistGrid").innerHTML = items.map(({ key, book }) =>
+    key[0] === "f" ? createFreeCard(book) : `
+      <div class="book-card">
+        <div class="book-cover-wrap">
+          <img src="${book.image}" alt="${book.title} cover" loading="lazy" />
+          ${heartButton(key)}
+        </div>
+        <div class="book-info">
+          <h3 class="book-title">${book.title}</h3>
+          <p class="book-author">by ${book.author}</p>
+        </div>
+      </div>`
+  ).join("");
+}
+
+document.addEventListener("click", (e) => {
+  const heart = e.target.closest(".heart-btn");
+  if (!heart) return;
+  const key = heart.dataset.key;
+  wishlist = wishlist.includes(key) ? wishlist.filter(k => k !== key) : [...wishlist, key];
+  saveData("booknestWishlist", wishlist);
+  renderBooks();
+  renderFree();
+  renderWishlist();
+});
+
+const kurals = [
+  { no: 1, line1: "அகர முதல எழுத்தெல்லாம் ஆதி", line2: "பகவன் முதற்றே உலகு", meaning: "எழுத்துகளுக்கு 'அ' முதல். அதுபோல உலகுக்கு இறைவன் முதல்." },
+  { no: 391, line1: "கற்க கசடறக் கற்பவை கற்றபின்", line2: "நிற்க அதற்குத் தக", meaning: "கற்க வேண்டியதைப் பிழையின்றிக் கற்று, கற்றபடி வாழ வேண்டும்." },
+  { no: 619, line1: "தெய்வத்தான் ஆகா தெனினும் முயற்சிதன்", line2: "மெய்வருத்தக் கூலி தரும்", meaning: "விதி உதவாவிட்டாலும், உடல் வருத்தி முயன்றால் அதற்கான பலன் கிடைக்கும்." },
+  { no: 616, line1: "முயற்சி திருவினை யாக்கும் முயற்றின்மை", line2: "இன்மை புகுத்தி விடும்", meaning: "முயற்சி செல்வத்தைத் தரும். முயலாமை வறுமையைத் தரும்." },
+  { no: 392, line1: "எண்ணென்ப ஏனை எழுத்தென்ப இவ்விரண்டும்", line2: "கண்ணென்ப வாழும் உயிர்க்கு", meaning: "எண்ணும் எழுத்தும் வாழ்கின்ற மனிதர்க்குக் கண்கள் போன்றவை." },
+  { no: 100, line1: "இனிய உளவாக இன்னாத கூறல்", line2: "கனியிருப்பக் காய்கவர்ந் தற்று", meaning: "இனிய சொற்கள் இருக்கக் கடுஞ்சொல் பேசுவது, பழம் இருக்கக் காயைப் பறிப்பது போன்றது." },
+  { no: 71, line1: "அன்பிற்கும் உண்டோ அடைக்குந்தாழ் ஆர்வலர்", line2: "புன்கணீர் பூசல் தரும்", meaning: "அன்பை மூடி வைக்கும் தாழ்ப்பாள் இல்லை. அன்பானவரின் கண்ணீரே அதை வெளிப்படுத்திவிடும்." },
+  { no: 430, line1: "அறிவுடையார் எல்லாம் உடையார் அறிவிலார்", line2: "என்னுடைய ரேனும் இலர்", meaning: "அறிவுள்ளவர் எல்லாம் உடையவர். அறிவில்லாதவர் எது இருந்தாலும் ஏழையே." },
+  { no: 412, line1: "செவிக்குணவு இல்லாத போழ்து சிறிது", line2: "வயிற்றுக்கும் ஈயப் படும்", meaning: "கேள்வி அறிவு என்னும் உணவு இல்லாதபோதுதான் வயிற்றுக்கு உணவு கொடுக்கலாம்." },
+  { no: 882, line1: "வாள்போல் பகைவரை அஞ்சற்க அஞ்சுக", line2: "கேள்போல் பகைவர் தொடர்பு", meaning: "வெளிப்படையான பகைவருக்கு அஞ்ச வேண்டாம். உறவினர் போல் நடிக்கும் பகைவரிடம் எச்சரிக்கை." },
+  { no: 423, line1: "எப்பொருள் யார்யார்வாய்க் கேட்பினும் அப்பொருள்", line2: "மெய்ப்பொருள் காண்பது அறிவு", meaning: "யார் சொன்னாலும், அதன் உண்மையை ஆராய்ந்து அறிவதே அறிவு." },
+  { no: 706, line1: "அடுத்தது காட்டும் பளிங்குபோல் நெஞ்சம்", line2: "கடுத்தது காட்டும் முகம்", meaning: "கண்ணாடி எதிரில் உள்ளதைக் காட்டுவது போல, முகம் மனதில் உள்ளதைக் காட்டும்." }
+];
+
+function renderKural() {
+  const kural = kurals[todayNumber() % kurals.length];
+  document.getElementById("kuralBox").innerHTML = `
+    <p class="kural-label">இன்றைய குறள் · Kural of the Day</p>
+    <p class="kural-text">${kural.line1}<br />${kural.line2}</p>
+    <p class="kural-meaning">${kural.meaning}</p>
+    <p class="kural-no">குறள் ${kural.no} · திருவள்ளுவர்</p>`;
+}
+
+const themeBtn = document.getElementById("themeBtn");
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+}
+
+themeBtn.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(next);
+  saveData("booknestTheme", next);
+});
+
+let currentSort = "default";
+document.getElementById("sortSelect").addEventListener("change", (e) => {
+  currentSort = e.target.value;
+  renderBooks();
+});
+
+/* -----------------------------------------------------
    16. INITIALIZE APP
 ----------------------------------------------------- */
 function init() {
   renderBooks();
   renderShelf();
   updateCartUI();
-  freeGrid.innerHTML = freeBooks.map(createFreeCard).join("");
+  renderFree();
+  renderWishlist();
+  renderKural();
+  applyTheme(loadData("booknestTheme", "light"));
 }
 
 document.addEventListener("DOMContentLoaded", init);

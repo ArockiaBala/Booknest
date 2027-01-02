@@ -1286,3 +1286,4 @@ button {
   .nav-link { white-space: nowrap; }
   .search-input { width: 150px; }
 }
+a.book-cover-wrap { display: block; }

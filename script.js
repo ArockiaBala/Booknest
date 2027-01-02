@@ -993,11 +993,57 @@ document.getElementById("sortSelect").addEventListener("change", (e) => {
 /* -----------------------------------------------------
    16. INITIALIZE APP
 ----------------------------------------------------- */
+// ---------- Tamil Nadu school books ----------
+// Each class has its own book list page (independent site, not the government one)
+function getClassLink(std) {
+  const suffix = std === 1 ? "st" : std === 2 ? "nd" : std === 3 ? "rd" : "th";
+  return `https://www.tntextbooks.in/p/${std}${suffix}-books.html`;
+}
+const classSelect = document.getElementById("classSelect");
+const schoolGrid = document.getElementById("schoolGrid");
+
+function getSubjects(std) {
+  if (std <= 2) return "Tamil, English, Maths, EVS";
+  if (std <= 10) return "Tamil, English, Maths, Science, Social Science";
+  return "Tamil, English and your group subjects";
+}
+
+function renderSchool() {
+  const selected = classSelect.value;
+  let html = "";
+
+  for (let std = 1; std <= 12; std++) {
+    if (selected !== "All" && Number(selected) !== std) continue;
+
+    const image = makeCover({ title: "Class " + std, author: "TN School Books", category: "Science" });
+
+    html += `
+      <div class="book-card">
+        <a class="book-cover-wrap" href="${getClassLink(std)}" target="_blank" rel="noopener"><img src="${image}" alt="Class ${std} books" /></a>
+        <div class="book-info">
+          <h3 class="book-title">Class ${std}</h3>
+          <p class="book-author">${getSubjects(std)}</p>
+          <div class="book-actions">
+            <a class="btn btn-primary" href="${getClassLink(std)}" target="_blank" rel="noopener">Open Books</a>
+          </div>
+        </div>
+      </div>`;
+  }
+  schoolGrid.innerHTML = html;
+}
+
+classSelect.innerHTML = '<option value="All">All</option>';
+for (let std = 1; std <= 12; std++) {
+  classSelect.innerHTML += `<option value="${std}">Class ${std}</option>`;
+}
+classSelect.addEventListener("change", renderSchool);
+
 function init() {
   renderBooks();
   renderShelf();
   updateCartUI();
   renderFree();
+  renderSchool();
   renderWishlist();
   renderKural();
   applyTheme(loadData("booknestTheme", "light"));
